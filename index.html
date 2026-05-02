@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discover Canada – Citizenship Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #C8102E;
+  --red-dim: rgba(200,16,46,0.12);
+  --red-border: rgba(200,16,46,0.25);
+  --white: #FFFFFF;
+  --bg: #F7F5F2;
+  --surface: #FFFFFF;
+  --surface2: #F0EDE8;
+  --border: rgba(0,0,0,0.08);
+  --dark: #111111;
+  --mid: #5A5755;
+  --muted: #9A968F;
+  --leaf: #1A7A3A;
+  --leaf-dim: rgba(26,122,58,0.12);
+  --amber: #B45309;
+  --amber-dim: rgba(180,83,9,0.1);
+  --blue-dim: #EFF6FF;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md: 0 8px 28px rgba(0,0,0,0.1), 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.07);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--red);
+  padding: 20px 24px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.logo {
+  width: 44px; height: 44px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+header h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.2rem; font-weight: 900;
+  color: white; line-height: 1.2;
+  letter-spacing: -0.3px;
+}
+header p { font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-top: 2px; font-weight: 400; }
+
+/* ── NAV ── */
+nav {
+  background: var(--dark);
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  position: sticky; top: 0; z-index: 100;
+}
+nav::-webkit-scrollbar { display: none; }
+nav button {
+  background: none; border: none; cursor: pointer;
+  color: rgba(255,255,255,0.5);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem; font-weight: 600;
+  padding: 13px 18px;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  display: flex; align-items: center; gap: 6px;
+}
+nav button:hover { color: rgba(255,255,255,0.85); }
+nav button.active { color: white; border-bottom-color: var(--red); }
+nav .nav-icon { font-size: 0.9rem; }
+
+/* ── SECTIONS ── */
+.section { display: none; padding: 28px 20px 60px; max-width: 860px; margin: 0 auto; }
+.section.active { display: block; }
+
+/* ── PAGE HEADER ── */
+.page-header { margin-bottom: 24px; }
+.page-header h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.7rem; font-weight: 900;
+  color: var(--dark); letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+.page-header p { font-size: 0.85rem; color: var(--muted); margin-top: 5px; }
+
+/* ── STUDY GUIDE ── */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+.topic-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px 18px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.topic-card::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--red);
+  border-radius: 4px 0 0 4px;
+}
+.topic-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.topic-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 0.98rem; font-weight: 700;
+  margin-bottom: 5px; color: var(--dark);
+}
+.topic-card p { font-size: 0.8rem; color: var(--mid); line-height: 1.5; }
+.topic-card .tag {
+  display: inline-block; font-size: 0.67rem;
+  background: var(--red-dim); color: var(--red);
+  border-radius: 20px; padding: 2px 9px; margin-top: 10px;
+  letter-spacing: 0.3px; font-weight: 600;
+}
+
+/* ── TOPIC DETAIL ── */
+.topic-detail { display: none; }
+.topic-detail.visible { display: block; }
+.back-btn {
+  background: none; border: none; cursor: pointer;
+  color: var(--red); font-family: 'Inter', sans-serif;
+  font-size: 0.82rem; font-weight: 600;
+  padding: 0; margin-bottom: 22px;
+  display: inline-flex; align-items: center; gap: 5px;
+  opacity: 0.85;
+}
+.back-btn:hover { opacity: 1; text-decoration: underline; }
+.detail-header {
+  font-family: 'Fraunces', serif;
+  font-size: 1.6rem; font-weight: 900;
+  color: var(--dark); margin-bottom: 20px;
+  letter-spacing: -0.4px;
+}
+.section-heading {
+  font-size: 0.72rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+  color: var(--muted); margin: 24px 0 10px;
+}
+.key-fact {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 14px 16px; margin-bottom: 8px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--amber);
+}
+.key-fact strong {
+  display: block; font-size: 0.7rem;
+  text-transform: uppercase; letter-spacing: 0.8px;
+  color: var(--amber); margin-bottom: 5px; font-weight: 700;
+}
+.key-fact p { font-size: 0.875rem; line-height: 1.6; color: var(--mid); }
+
+/* ── FLASHCARDS ── */
+.fc-toolbar {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px; flex-wrap: wrap;
+}
+.fc-select {
+  font-family: 'Inter', sans-serif;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  padding: 8px 12px; font-size: 0.8rem; cursor: pointer;
+  background: var(--surface); color: var(--dark);
+  font-weight: 500;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239A968F' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 28px;
+}
+.btn {
+  font-family: 'Inter', sans-serif;
+  border: none; border-radius: 8px;
+  padding: 8px 16px; font-size: 0.8rem; cursor: pointer;
+  font-weight: 600; transition: opacity 0.15s, transform 0.1s;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.btn:hover { opacity: 0.88; }
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--red); color: white; }
+.btn-secondary { background: var(--surface); color: var(--dark); border: 1.5px solid var(--border); }
+.btn-dark { background: var(--dark); color: white; }
+
+.fc-meta {
+  margin-left: auto; font-size: 0.78rem; color: var(--muted);
+  font-weight: 500;
+}
+
+/* 3D card flip */
+.flashcard-wrap {
+  perspective: 1200px;
+  height: 260px;
+  margin-bottom: 18px;
+  cursor: pointer;
+  user-select: none;
+}
+.flashcard {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.35,0,0.1,1);
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute; width: 100%; height: 100%;
+  backface-visibility: hidden;
+  border-radius: var(--radius-lg);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 28px 32px;
+  text-align: center;
+}
+.fc-front {
+  background: var(--dark);
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+.fc-front .fc-cat {
+  font-size: 0.67rem; letter-spacing: 1.8px;
+  text-transform: uppercase; color: var(--red);
+  font-weight: 700; margin-bottom: 14px;
+}
+.fc-front .fc-q {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem; line-height: 1.45;
+  font-weight: 700;
+}
+.fc-front .fc-hint {
+  margin-top: 20px; font-size: 0.7rem;
+  color: rgba(255,255,255,0.28); font-style: italic;
+}
+.fc-back {
+  background: var(--surface);
+  transform: rotateY(180deg);
+  border: 2px solid var(--red);
+  box-shadow: var(--shadow-md);
+}
+.fc-back .fc-ans-label {
+  font-size: 0.67rem; letter-spacing: 1.8px;
+  text-transform: uppercase; color: var(--red);
+  font-weight: 700; margin-bottom: 12px;
+}
+.fc-back .fc-ans {
+  font-size: 1rem; line-height: 1.6;
+  color: var(--dark); font-weight: 400;
+}
+
+.fc-nav {
+  display: flex; align-items: center;
+  justify-content: center; gap: 14px; margin-bottom: 14px;
+}
+.fc-nav-btn {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 50%; width: 40px; height: 40px;
+  font-size: 1.1rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+  color: var(--dark);
+}
+.fc-nav-btn:hover { background: var(--dark); color: white; border-color: var(--dark); }
+.fc-counter { font-size: 0.82rem; color: var(--muted); min-width: 70px; text-align: center; font-weight: 500; }
+
+.fc-rate {
+  display: flex; gap: 10px; justify-content: center; margin-bottom: 20px;
+}
+.fc-rate .btn { flex: 1; max-width: 160px; justify-content: center; }
+.btn-know { background: var(--leaf); color: white; }
+.btn-need { background: #D97706; color: white; }
+
+.fc-stats-row {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.fc-stat-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 14px;
+  text-align: center;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.fc-stat-card .num {
+  display: block; font-size: 1.6rem;
+  font-family: 'Fraunces', serif; font-weight: 900;
+  color: var(--dark); line-height: 1;
+}
+.fc-stat-card .label { font-size: 0.72rem; color: var(--muted); margin-top: 4px; font-weight: 500; }
+
+/* ── QUIZ ── */
+.quiz-topbar {
+  display: flex; align-items: center;
+  justify-content: space-between; margin-bottom: 22px; gap: 10px;
+}
+.progress-bar {
+  height: 5px; background: var(--surface2);
+  border-radius: 10px; margin-bottom: 22px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: var(--red);
+  border-radius: 10px; transition: width 0.4s ease;
+}
+.quiz-card {
+  background: var(--surface); border-radius: var(--radius-lg);
+  padding: 26px 24px; box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+}
+.quiz-meta { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 10px; font-weight: 600; }
+.quiz-question {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem; line-height: 1.45;
+  font-weight: 700; margin-bottom: 22px;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 9px; }
+.quiz-opt {
+  background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 12px 14px;
+  cursor: pointer; font-family: 'Inter', sans-serif;
+  font-size: 0.875rem; text-align: left;
+  transition: border-color 0.12s, background 0.12s;
+  display: flex; align-items: flex-start; gap: 10px;
+  font-weight: 400; color: var(--dark);
+}
+.quiz-opt:hover:not(.answered) { border-color: var(--red); background: var(--red-dim); }
+.quiz-opt.correct { background: var(--leaf-dim); border-color: var(--leaf); }
+.quiz-opt.wrong { background: rgba(200,16,46,0.08); border-color: var(--red); }
+.opt-badge {
+  min-width: 24px; height: 24px; border-radius: 6px;
+  background: rgba(0,0,0,0.08); color: var(--mid);
+  font-size: 0.7rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.quiz-opt.correct .opt-badge { background: var(--leaf); color: white; }
+.quiz-opt.wrong .opt-badge { background: var(--red); color: white; }
+.quiz-explanation {
+  margin-top: 14px; background: var(--blue-dim);
+  border-radius: 8px; padding: 12px 14px;
+  font-size: 0.83rem; color: #1e3a5f; line-height: 1.55;
+  display: none; border-left: 3px solid #3B82F6;
+}
+.quiz-next-btn {
+  margin-top: 16px; display: none;
+}
+.quiz-result {
+  text-align: center; padding: 48px 20px;
+  background: var(--surface); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md); border: 1px solid var(--border);
+}
+.score-ring {
+  width: 110px; height: 110px; border-radius: 50%;
+  background: var(--red); color: white;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  box-shadow: 0 8px 24px rgba(200,16,46,0.25);
+}
+.score-ring .score-pct {
+  font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 900; line-height: 1;
+}
+.score-ring .score-label { font-size: 0.65rem; opacity: 0.8; margin-top: 2px; font-weight: 600; letter-spacing: 0.5px; }
+.quiz-result h2 { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 900; margin-bottom: 8px; }
+.quiz-result .result-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 28px; }
+.result-breakdown {
+  display: flex; gap: 12px; justify-content: center;
+  margin-bottom: 28px; flex-wrap: wrap;
+}
+.result-pill {
+  border-radius: 20px; padding: 6px 16px;
+  font-size: 0.8rem; font-weight: 600;
+}
+.pill-correct { background: var(--leaf-dim); color: var(--leaf); }
+.pill-wrong { background: var(--red-dim); color: var(--red); }
+
+/* ── TIMELINE ── */
+.timeline {
+  position: relative;
+  padding-left: 28px;
+}
+.timeline::before {
+  content: ''; position: absolute; left: 5px; top: 6px; bottom: 6px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--red) 0%, #F59E0B 50%, var(--red) 100%);
+  border-radius: 2px;
+}
+.tl-item {
+  position: relative; margin-bottom: 16px;
+  background: var(--surface); border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: box-shadow 0.15s;
+}
+.tl-item:hover { box-shadow: var(--shadow-md); }
+.tl-item::before {
+  content: ''; position: absolute;
+  left: -29px; top: 16px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--red); border: 2px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--red);
+}
+.tl-year {
+  font-family: 'Fraunces', serif;
+  font-size: 0.95rem; font-weight: 700;
+  color: var(--red); margin-bottom: 4px;
+}
+.tl-event { font-size: 0.85rem; line-height: 1.55; color: var(--mid); }
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  text-align: center; padding: 60px 20px;
+  color: var(--muted);
+}
+.empty-icon { font-size: 2.5rem; margin-bottom: 14px; opacity: 0.5; }
+.empty-state p { font-size: 0.9rem; line-height: 1.5; }
+.empty-state p strong { color: var(--dark); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 480px) {
+  header { padding: 16px; }
+  header h1 { font-size: 1.05rem; }
+  .section { padding: 20px 14px 50px; }
+  .page-header h2 { font-size: 1.4rem; }
+  .topic-grid { grid-template-columns: 1fr; }
+  .fc-face { padding: 22px 20px; }
+  .fc-front .fc-q { font-size: 1rem; }
+  .quiz-card { padding: 20px 16px; }
+  .detail-header { font-size: 1.3rem; }
+  .fc-stats-row { grid-template-columns: repeat(3, 1fr); }
+  .score-ring { width: 90px; height: 90px; }
+  .score-ring .score-pct { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🍁</div>
+  <div>
+    <h1>Discover Canada</h1>
+    <p>Citizenship Study Guide — Flashcards, Quiz &amp; Notes</p>
+  </div>
+</header>
+
+<nav id="main-nav">
+  <button class="active" onclick="showSection('study')"><span class="nav-icon">📖</span> Study</button>
+  <button onclick="showSection('flashcards')"><span class="nav-icon">🃏</span> Flashcards</button>
+  <button onclick="showSection('quiz')"><span class="nav-icon">✏️</span> Quiz</button>
+  <button onclick="showSection('timeline')"><span class="nav-icon">📅</span> Timeline</button>
+</nav>
+
+<!-- ═══════════════ STUDY GUIDE ═══════════════ -->
+<div id="study" class="section active">
+  <div id="topic-list">
+    <div class="page-header">
+      <h2>Study Topics</h2>
+      <p>Select a topic to review key facts and notes.</p>
+    </div>
+    <div class="topic-grid">
+      <div class="topic-card" onclick="showTopic('rights')">
+        <h3>Rights &amp; Responsibilities</h3>
+        <p>Freedoms, Charter of Rights, duties of citizens.</p>
+        <span class="tag">Citizenship Basics</span>
+      </div>
+      <div class="topic-card" onclick="showTopic('who')">
+        <h3>Who We Are</h3>
+        <p>Aboriginal peoples, French &amp; British founding, diversity.</p>
+        <span class="tag">Identity</span>
+      </div>
+      <div class="topic-card" onclick="showTopic('history')">
+        <h3>Canada's History</h3>
+        <p>From explorers to Confederation and modern Canada.</p>
+        <span class="tag">History</span>
+      </div>
+      <div class="topic-card" onclick="showTopic('government')">
+        <h3>How We Govern Ourselves</h3>
+        <p>Federal state, parliamentary democracy, constitutional monarchy.</p>
+        <span class="tag">Government</span>
+      </div>
+      <div class="topic-card" onclick="showTopic('elections')">
+        <h3>Federal Elections</h3>
+        <p>Voting rights, electoral districts, how MPs are chosen.</p>
+        <span class="tag">Democracy</span>
+      </div>
+      <div class="topic-card" onclick="showTopic('justice')">
+        <h3>The Justice System</h3>
+        <p>Rule of law, due process, presumption of innocence.</p>
+        <span class="tag">Law</span>
+      </div>
+      <div class="topic-card" onclick="showTopic('symbols')">
+        <h3>Canadian Symbols</h3>
+        <p>Flag, anthem, coat of arms, maple leaf, Crown.</p>
+        <span class="tag">Symbols</span>
+      </div>
+      <div class="topic-card" onclick="showTopic('economy')">
+        <h3>Canada's Economy</h3>
+        <p>Trade, industries, NAFTA, G8 membership.</p>
+        <span class="tag">Economy</span>
+      </div>
+      <div class="topic-card" onclick="showTopic('regions')">
+        <h3>Canada's Regions</h3>
+        <p>Provinces, territories, capitals, and key facts.</p>
+        <span class="tag">Geography</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHTS -->
+  <div id="topic-rights" class="topic-detail">
+    <button class="back-btn" onclick="showTopicList()">← Back to Topics</button>
+    <div class="detail-header">Rights &amp; Responsibilities of Citizenship</div>
+    <div class="section-heading">Fundamental Freedoms (since Magna Carta, 1215)</div>
+    <div class="key-fact"><strong>Freedom 1</strong><p>Freedom of conscience and religion</p></div>
+    <div class="key-fact"><strong>Freedom 2</strong><p>Freedom of thought, belief, opinion and expression — including freedom of speech and of the press</p></div>
+    <div class="key-fact"><strong>Freedom 3</strong><p>Freedom of peaceful assembly</p></div>
+    <div class="key-fact"><strong>Freedom 4</strong><p>Freedom of association</p></div>
+    <div class="key-fact"><strong>Habeas Corpus</strong><p>The right to challenge unlawful detention by the state — comes from English common law.</p></div>
+    <div class="section-heading">Canadian Charter of Rights and Freedoms (1982)</div>
+    <div class="key-fact"><strong>Mobility Rights</strong><p>Canadians can live and work anywhere in Canada, enter and leave the country freely, and apply for a passport.</p></div>
+    <div class="key-fact"><strong>Aboriginal Peoples' Rights</strong><p>Charter rights will not adversely affect any treaty or other rights or freedoms of Aboriginal peoples.</p></div>
+    <div class="key-fact"><strong>Official Language Rights</strong><p>French and English have equal status in Parliament and throughout the government.</p></div>
+    <div class="key-fact"><strong>Multiculturalism</strong><p>A fundamental characteristic of Canadian heritage and identity. Canada celebrates pluralism and harmony.</p></div>
+    <div class="section-heading">Responsibilities of Citizens</div>
+    <div class="key-fact"><strong>Key Duties</strong><p>Obeying the law · Taking responsibility for oneself and one's family · Serving on a jury when called · Voting in elections · Helping others in the community · Protecting and enjoying our heritage and environment · Eliminating discrimination and injustice</p></div>
+    <div class="key-fact"><strong>Sources of Canadian Law</strong><p>Laws passed by Parliament and provincial legislatures · English common law · Civil code of France · Unwritten constitution inherited from Great Britain</p></div>
+  </div>
+
+  <!-- WHO WE ARE -->
+  <div id="topic-who" class="topic-detail">
+    <button class="back-btn" onclick="showTopicList()">← Back to Topics</button>
+    <div class="detail-header">Who We Are</div>
+    <div class="key-fact"><strong>Three Founding Peoples</strong><p>Aboriginal peoples, French, and British.</p></div>
+    <div class="key-fact"><strong>Aboriginal Peoples</strong><p>Ancestors believed to have migrated from Asia thousands of years ago. Three distinct groups: First Nations (formerly "Indian"), Inuit, and Métis.</p></div>
+    <div class="key-fact"><strong>First Nations</strong><p>About half live on reserve land in ~600 communities; the other half live off-reserve mainly in cities.</p></div>
+    <div class="key-fact"><strong>Residential Schools Apology</strong><p>From the 1800s to the 1980s, Aboriginal children were placed in residential schools. In 2008, Ottawa formally apologized to former students.</p></div>
+    <div class="key-fact"><strong>Royal Proclamation of 1763</strong><p>Guaranteed Aboriginal territorial rights; established the basis for negotiating treaties.</p></div>
+    <div class="key-fact"><strong>Diversity</strong><p>Largest ethnic groups: English, French, Scottish, Irish, German, Italian, Chinese, Aboriginal, Ukrainian, Dutch, South Asian and Scandinavian. Since the 1970s, most immigrants have come from Asian countries.</p></div>
+    <div class="key-fact"><strong>Official Languages</strong><p>English and French. Anglophones (English speakers) and Francophones (French speakers) are both founding linguistic communities.</p></div>
+  </div>
+
+  <!-- HISTORY -->
+  <div id="topic-history" class="topic-detail">
+    <button class="back-btn" onclick="showTopicList()">← Back to Topics</button>
+    <div class="detail-header">Canada's History — Key Facts</div>
+    <div class="key-fact"><strong>First Europeans</strong><p>Vikings from Iceland reached Labrador and Newfoundland ~1,000 years ago (l'Anse aux Meadows, a World Heritage site). John Cabot (1497) was the first to draw a map of Canada's East Coast.</p></div>
+    <div class="key-fact"><strong>Jacques Cartier</strong><p>Made 3 voyages 1534–1542, claiming land for France. Heard the Iroquoian word "kanata" (village) — origin of "Canada."</p></div>
+    <div class="key-fact"><strong>Founding of Canada (word)</strong><p>The name Canada began appearing on maps in the 1550s.</p></div>
+    <div class="key-fact"><strong>First Representative Assembly</strong><p>Elected in Halifax, Nova Scotia, 1758. Prince Edward Island followed in 1773, New Brunswick in 1785.</p></div>
+    <div class="key-fact"><strong>Constitutional Act 1791</strong><p>Divided Quebec into Upper Canada (Ontario) and Lower Canada (Quebec); granted first legislative assemblies elected by the people.</p></div>
+    <div class="key-fact"><strong>Abolition of Slavery</strong><p>Upper Canada (1793) — first province in the British Empire to move toward abolition. British Parliament banned slave trade in 1807; abolished slavery throughout the Empire in 1833.</p></div>
+    <div class="key-fact"><strong>Confederation (July 1, 1867)</strong><p>British North America Act passed by British Parliament. Nova Scotia, New Brunswick, Ontario, and Quebec formed the Dominion of Canada. Sir John A. Macdonald was first Prime Minister.</p></div>
+    <div class="key-fact"><strong>Dominion of Canada</strong><p>Term suggested by Sir Leonard Tilley (1864), inspired by Psalm 72: "dominion from sea to sea." "Canada Day" (formerly "Dominion Day") is July 1.</p></div>
+    <div class="key-fact"><strong>The CPR Railway (1885)</strong><p>Canadian Pacific Railway completed November 7, 1885. Donald Smith drove the last spike. BC joined Canada in 1871 after Ottawa promised to build the railway.</p></div>
+    <div class="key-fact"><strong>Chinese Head Tax Apology</strong><p>After CPR, Chinese workers faced discrimination including the Head Tax. Canada apologized in 2006.</p></div>
+    <div class="key-fact"><strong>WWI &amp; Remembrance Day</strong><p>November 11 at 11:00 a.m. — the 11th hour of the 11th day of the 11th month. The red poppy honours over 1 million who served and 110,000 who died. "In Flanders Fields" written by Lt.-Col. John McCrae (1915).</p></div>
+    <div class="key-fact"><strong>Great Depression ("Dirty Thirties")</strong><p>Stock market crash of 1929. Unemployment reached 27% in 1933. Bank of Canada created in 1934. Farmers in Western Canada hit hardest.</p></div>
+    <div class="key-fact"><strong>Post-WWII</strong><p>Discovery of oil in Alberta (1947). In 1951, first time majority of Canadians could afford adequate food, shelter and clothing. Canada joined NATO and NORAD (Cold War).</p></div>
+    <div class="key-fact"><strong>Quiet Revolution (1960s)</strong><p>Quebec experienced rapid change. Led to the Official Languages Act (1969) — French and English equal in federal government. Quebec sovereignty referendums: 1980 (defeated), 1995 (defeated again).</p></div>
+    <div class="key-fact"><strong>Constitution Amendment (1982)</strong><p>Charter of Rights and Freedoms entrenched. Constitution amended without Quebec's agreement.</p></div>
+  </div>
+
+  <!-- GOVERNMENT -->
+  <div id="topic-government" class="topic-detail">
+    <button class="back-btn" onclick="showTopicList()">← Back to Topics</button>
+    <div class="detail-header">How Canadians Govern Themselves</div>
+    <div class="key-fact"><strong>Three Key Facts</strong><p>Canada is: (1) a federal state, (2) a parliamentary democracy, and (3) a constitutional monarchy.</p></div>
+    <div class="key-fact"><strong>Parliament (Three Parts)</strong><p>1. The Sovereign (Queen or King) · 2. The Senate · 3. The House of Commons</p></div>
+    <div class="key-fact"><strong>The Senate</strong><p>Senators are appointed by the Governor General on the advice of the Prime Minister, and serve until age 75.</p></div>
+    <div class="key-fact"><strong>The House of Commons</strong><p>Made up of MPs elected by the people. Elections traditionally every four years. Canada is divided into electoral districts (ridings/constituencies) — currently 338 ridings.</p></div>
+    <div class="key-fact"><strong>Prime Minister</strong><p>Head of Government. Selects Cabinet ministers and is responsible for operations and policy of the government. The PM's portrait is not on our money — Wilfrid Laurier is on the $5 bill.</p></div>
+    <div class="key-fact"><strong>Governor General</strong><p>Represents the Sovereign (King/Queen) in Canada. Grants royal assent to bills. Appoints senators on PM's advice.</p></div>
+    <div class="key-fact"><strong>Federal Responsibilities</strong><p>Defence · Foreign policy · Interprovincial trade &amp; communications · Currency · Navigation · Criminal law · Citizenship</p></div>
+    <div class="key-fact"><strong>Provincial Responsibilities</strong><p>Municipal government · Education · Health · Natural resources · Property &amp; civil rights · Highways</p></div>
+    <div class="key-fact"><strong>Shared Jurisdiction</strong><p>Agriculture and immigration are shared between federal and provincial governments.</p></div>
+    <div class="key-fact"><strong>Becoming Law</strong><p>A bill must be passed by BOTH the House of Commons AND the Senate, then receive royal assent from the Governor General.</p></div>
+    <div class="key-fact"><strong>Responsible Government</strong><p>If the government loses a confidence vote in the assembly it must resign. First achieved by Nova Scotia in 1847–48.</p></div>
+    <div class="key-fact"><strong>National Capital</strong><p>Ottawa, chosen in 1857 by Queen Victoria. Located on the Ottawa River.</p></div>
+  </div>
+
+  <!-- ELECTIONS -->
+  <div id="topic-elections" class="topic-detail">
+    <button class="back-btn" onclick="showTopicList()">← Back to Topics</button>
+    <div class="detail-header">Federal Elections</div>
+    <div class="key-fact"><strong>Election Timing</strong><p>Federal elections must be held on the third Monday in October every four years. The Prime Minister may ask the Governor General to call an earlier election.</p></div>
+    <div class="key-fact"><strong>Electoral Districts</strong><p>Canada is divided into 338 electoral districts (ridings/constituencies). Voters elect one MP per riding to the House of Commons.</p></div>
+    <div class="key-fact"><strong>Who Can Vote?</strong><p>Must be: (1) a Canadian citizen, (2) at least 18 years old on voting day, and (3) on the voters' list.</p></div>
+    <div class="key-fact"><strong>Who Can Run?</strong><p>Any Canadian citizen aged 18 or older may run as a candidate in a federal election.</p></div>
+    <div class="key-fact"><strong>Elections Canada</strong><p>Neutral agency of Parliament that manages the National Register of Electors and runs elections. Call 1-800-463-6868 if needed.</p></div>
+    <div class="key-fact"><strong>Voting Process</strong><p>Receive voter information card · Go to polling station · Bring card + ID · Mark an "X" next to your chosen candidate · Vote is secret · Deposit folded ballot in box</p></div>
+    <div class="key-fact"><strong>Advance Polls</strong><p>If you cannot vote on election day, you can vote at advance polls or by special ballot.</p></div>
+    <div class="key-fact"><strong>Result</strong><p>The candidate with the most votes becomes MP for that riding. The party winning the most seats typically forms government.</p></div>
+  </div>
+
+  <!-- JUSTICE -->
+  <div id="topic-justice" class="topic-detail">
+    <button class="back-btn" onclick="showTopicList()">← Back to Topics</button>
+    <div class="detail-header">The Justice System</div>
+    <div class="key-fact"><strong>Presumption of Innocence</strong><p>Everyone is innocent until proven guilty in a criminal matter.</p></div>
+    <div class="key-fact"><strong>Due Process</strong><p>The government must respect all the legal rights a person is entitled to under the law.</p></div>
+    <div class="key-fact"><strong>Rule of Law</strong><p>The law in Canada applies to EVERYONE — judges, politicians, and police officers alike.</p></div>
+    <div class="key-fact"><strong>Heritage of the Justice System</strong><p>Founded on the rule of law, freedom under the law, democratic principles and due process. Heritage includes English common law and the civil code of France.</p></div>
+    <div class="key-fact"><strong>Courts &amp; Police</strong><p>Courts settle disputes; police enforce the laws. Laws are made by elected representatives.</p></div>
+  </div>
+
+  <!-- SYMBOLS -->
+  <div id="topic-symbols" class="topic-detail">
+    <button class="back-btn" onclick="showTopicList()">← Back to Topics</button>
+    <div class="detail-header">Canadian Symbols</div>
+    <div class="key-fact"><strong>The Canadian Flag</strong><p>A new Canadian flag was raised for the first time in 1965. Red-white-red pattern from the flag of the Royal Military College (founded 1876). Red and white have been Canada's national colours since 1921.</p></div>
+    <div class="key-fact"><strong>The Maple Leaf</strong><p>Canada's best-known symbol. Adopted by French Canadians in the 1700s. Appears on uniforms since the 1850s and on headstones of fallen soldiers.</p></div>
+    <div class="key-fact"><strong>The Fleur-de-lys</strong><p>Symbol of French royalty for 1,000+ years. Quebec adopted its provincial flag based on the Cross and the fleur-de-lys in 1948.</p></div>
+    <div class="key-fact"><strong>Coat of Arms &amp; Motto</strong><p>Adopted after WWI. Motto: "A mari usque ad mare" — Latin for "from sea to sea." Contains symbols of England, France, Scotland and Ireland, plus red maple leaves.</p></div>
+    <div class="key-fact"><strong>National Anthem</strong><p>"O Canada" proclaimed as the national anthem in 1980. First sung in Québec City in 1880.</p></div>
+    <div class="key-fact"><strong>Royal Anthem</strong><p>"God Save the Queen (or King)" — played or sung to honour the Sovereign.</p></div>
+    <div class="key-fact"><strong>The Crown</strong><p>Symbol of the state in Canada for 400 years. Canada has been a constitutional monarchy since Confederation in 1867. The Crown represents Parliament, legislatures, courts, police, and the Canadian Forces.</p></div>
+    <div class="key-fact"><strong>Order of Canada</strong><p>Canada's own honours system, started in 1967 (centennial of Confederation) to recognize outstanding citizens.</p></div>
+    <div class="key-fact"><strong>The Union Jack</strong><p>Canada's official Royal Flag.</p></div>
+    <div class="key-fact"><strong>Canadian Red Ensign</strong><p>Served as Canadian flag for about 100 years. Officially carried by veterans since 2005.</p></div>
+  </div>
+
+  <!-- ECONOMY -->
+  <div id="topic-economy" class="topic-detail">
+    <button class="back-btn" onclick="showTopicList()">← Back to Topics</button>
+    <div class="detail-header">Canada's Economy</div>
+    <div class="key-fact"><strong>Three Industry Types</strong><p>1. Service Industries (75%+ of workers) — transportation, education, health care, banking, retail, tourism, government. · 2. Manufacturing Industries — paper, aerospace, automobiles, food, clothing. · 3. Natural Resources — forestry, fishing, agriculture, mining, energy.</p></div>
+    <div class="key-fact"><strong>Free Trade</strong><p>Canada enacted free trade with the USA in 1988. NAFTA (North American Free Trade Agreement) — Canada, USA, Mexico — began in 1994.</p></div>
+    <div class="key-fact"><strong>Largest Trading Partner</strong><p>The United States is Canada's largest international trading partner.</p></div>
+    <div class="key-fact"><strong>G8 Membership</strong><p>Canada has one of the ten largest economies in the world and is part of the G8 group: Canada, USA, Germany, UK, Italy, France, Japan and Russia.</p></div>
+    <div class="key-fact"><strong>Oil Discovery</strong><p>Oil was discovered in Alberta in 1947, beginning Canada's modern energy industry.</p></div>
+    <div class="key-fact"><strong>Social Programs</strong><p>Unemployment insurance (now Employment Insurance) introduced in 1940. Old Age Security devised as early as 1927. Canada and Quebec Pension Plans introduced in 1965. Canada Health Act ensures common healthcare standards.</p></div>
+  </div>
+
+  <!-- REGIONS -->
+  <div id="topic-regions" class="topic-detail">
+    <button class="back-btn" onclick="showTopicList()">← Back to Topics</button>
+    <div class="detail-header">Canada's Regions</div>
+    <div class="key-fact"><strong>Size &amp; Geography</strong><p>Second largest country on Earth — 10 million km². Three oceans: Pacific (west), Atlantic (east), Arctic (north). Population: ~34–38 million. 10 provinces and 3 territories.</p></div>
+    <div class="key-fact"><strong>Atlantic Provinces</strong><p>New Brunswick · Nova Scotia · Prince Edward Island · Newfoundland and Labrador. Known for fishing, farming, forestry and mining.</p></div>
+    <div class="key-fact"><strong>Newfoundland and Labrador</strong><p>Most easterly point in North America with its own time zone. Offshore oil and gas. Former oldest colony of the British Empire.</p></div>
+    <div class="key-fact"><strong>Prince Edward Island</strong><p>Smallest province. Known for beaches, red soil, agriculture (especially potatoes). Birthplace of Confederation. Connected to mainland by Confederation Bridge — one of the longest continuous multispan bridges in the world.</p></div>
+    <div class="key-fact"><strong>Nova Scotia</strong><p>Most populous Atlantic province. Halifax is Canada's largest east coast port and home to Canada's largest naval base. World's highest tides in the Bay of Fundy.</p></div>
+    <div class="key-fact"><strong>Quebec &amp; Ontario (Central Canada)</strong><p>Together more than half of all Canadians live here. Quebec is predominantly French-speaking, Catholic. Ontario has population of 12+ million (one-third of Canada). Toronto is Canada's largest city and main financial centre. Five Great Lakes between Ontario and USA.</p></div>
+    <div class="key-fact"><strong>Prairie Provinces</strong><p>Manitoba, Saskatchewan, and Alberta. Rich in energy and fertile farmland. Winnipeg's famous intersection: Portage and Main.</p></div>
+    <div class="key-fact"><strong>Saskatchewan</strong><p>40% of Canada's arable land. World's richest uranium and potash deposits. Regina (capital) has the RCMP training academy. Saskatoon is the largest city.</p></div>
+    <div class="key-fact"><strong>Alberta</strong><p>Major oil and gas province (oil discovered 1947). Major cities: Calgary and Edmonton.</p></div>
+    <div class="key-fact"><strong>British Columbia (West Coast)</strong><p>Pacific province. Vancouver is a major city. BC joined Canada in 1871 after Ottawa promised the railway.</p></div>
+    <div class="key-fact"><strong>Northern Territories</strong><p>Northwest Territories, Nunavut, and Yukon. One-third of Canada's land mass but only ~100,000 people. Called the "Land of the Midnight Sun." Yukon coldest recorded: −63°C. Mount Logan (Yukon) is Canada's highest mountain. Gold Rush of 1890s in Yukon.</p></div>
+    <div class="key-fact"><strong>Nunavut</strong><p>Established from the eastern Northwest Territories. Capital: Iqaluit. Predominantly Inuit.</p></div>
+    <div class="key-fact"><strong>National Capital</strong><p>Ottawa, Ontario — chosen by Queen Victoria in 1857. On the Ottawa River. Canada's 4th largest metropolitan area.</p></div>
+  </div>
+</div>
+
+<!-- ═══════════════ FLASHCARDS ═══════════════ -->
+<div id="flashcards" class="section">
+  <div class="page-header">
+    <h2>Flashcards</h2>
+    <p>Tap a card to flip it. Rate yourself to track progress.</p>
+  </div>
+
+  <div class="fc-toolbar">
+    <select class="fc-select" id="fc-category" onchange="resetFlashcards()">
+      <option value="all">All Categories</option>
+      <option value="government">Government &amp; Democracy</option>
+      <option value="history">History</option>
+      <option value="symbols">Symbols &amp; Culture</option>
+      <option value="rights">Rights &amp; Law</option>
+      <option value="geography">Geography &amp; Economy</option>
+    </select>
+    <button class="btn btn-secondary" onclick="shuffleCards()">🔀 Shuffle</button>
+    <button class="btn btn-secondary" onclick="resetProgress()">↺ Reset</button>
+    <span class="fc-meta" id="fc-meta-text">0 known</span>
+  </div>
+
+  <div class="flashcard-wrap" onclick="flipCard()">
+    <div class="flashcard" id="flashcard">
+      <div class="fc-face fc-front">
+        <div class="fc-cat" id="fc-cat-label">Category</div>
+        <div class="fc-q" id="fc-question">Loading…</div>
+        <div class="fc-hint">Tap to reveal answer</div>
+      </div>
+      <div class="fc-face fc-back">
+        <div class="fc-ans-label">Answer</div>
+        <div class="fc-ans" id="fc-answer">…</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fc-nav">
+    <button class="fc-nav-btn" onclick="prevCard()">‹</button>
+    <span class="fc-counter" id="fc-num">1 / 50</span>
+    <button class="fc-nav-btn" onclick="nextCard()">›</button>
+  </div>
+
+  <div class="fc-rate">
+    <button class="btn btn-know" onclick="rateCard('know')">✓ I Know This</button>
+    <button class="btn btn-need" onclick="rateCard('review')">↩ Need Review</button>
+  </div>
+
+  <div class="fc-stats-row">
+    <div class="fc-stat-card">
+      <span class="num" id="stat-know">0</span>
+      <div class="label">Known</div>
+    </div>
+    <div class="fc-stat-card">
+      <span class="num" id="stat-review">0</span>
+      <div class="label">To Review</div>
+    </div>
+    <div class="fc-stat-card">
+      <span class="num" id="stat-unseen">50</span>
+      <div class="label">Unseen</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ QUIZ ═══════════════ -->
+<div id="quiz" class="section">
+  <div class="quiz-topbar">
+    <div class="page-header" style="margin:0">
+      <h2>Practice Quiz</h2>
+    </div>
+    <button class="btn btn-primary" onclick="startQuiz()">Start New Quiz</button>
+  </div>
+  <div id="quiz-body">
+    <div class="empty-state">
+      <div class="empty-icon">✏️</div>
+      <p>Click <strong>Start New Quiz</strong> to begin a 15-question practice test drawn randomly from the question bank.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ TIMELINE ═══════════════ -->
+<div id="timeline" class="section">
+  <div class="page-header">
+    <h2>History Timeline</h2>
+    <p>Key dates from the study guide, great for memorization.</p>
+  </div>
+  <div class="timeline" id="timeline-list"></div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+//  DATA
+// ══════════════════════════════════════════
+const flashcardData = [
+  // GOVERNMENT
+  {cat:'government', q:'What are the three key facts about Canada\'s system of government?', a:'Canada is a federal state, a parliamentary democracy, and a constitutional monarchy.'},
+  {cat:'government', q:'What are the three parts of Parliament?', a:'The Sovereign (Queen or King), the Senate, and the House of Commons.'},
+  {cat:'government', q:'How are Senators chosen and how long do they serve?', a:'Appointed by the Governor General on the advice of the Prime Minister; they serve until age 75.'},
+  {cat:'government', q:'What does the Governor General do?', a:'Represents the Sovereign in Canada. Grants royal assent to bills and appoints Senators.'},
+  {cat:'government', q:'What are federal government responsibilities?', a:'Defence, foreign policy, interprovincial trade and communications, currency, navigation, criminal law, and citizenship.'},
+  {cat:'government', q:'What are provincial government responsibilities?', a:'Municipal government, education, health, natural resources, property and civil rights, and highways.'},
+  {cat:'government', q:'What jurisdiction is shared between federal and provincial governments?', a:'Agriculture and immigration.'},
+  {cat:'government', q:'What must happen before a bill becomes law in Canada?', a:'It must be passed by both the House of Commons and the Senate, then receive royal assent from the Governor General.'},
+  {cat:'government', q:'What is responsible government?', a:'If the government loses a confidence vote in the assembly, it must resign. First achieved in Nova Scotia in 1847–48.'},
+  {cat:'government', q:'Who chooses the Cabinet ministers?', a:'The Prime Minister selects Cabinet ministers.'},
+  {cat:'government', q:'What is Canada\'s national capital and who chose it?', a:'Ottawa, chosen by Queen Victoria in 1857. It sits on the Ottawa River.'},
+  {cat:'government', q:'How many electoral districts (ridings) does Canada have?', a:'338 electoral districts (also called ridings or constituencies).'},
+  {cat:'government', q:'Who can vote in a federal election?', a:'Canadian citizens who are at least 18 years old on voting day and on the voters\' list.'},
+  {cat:'government', q:'When are federal elections held?', a:'On the third Monday in October every four years, though the PM may ask the Governor General to call an earlier election.'},
+  // HISTORY
+  {cat:'history', q:'Who was the first European to map Canada\'s East Coast and when?', a:'John Cabot in 1497. He claimed the "New Founde Land" for England.'},
+  {cat:'history', q:'Who named Canada and what does the word mean?', a:'Jacques Cartier heard the Iroquoian word "kanata" meaning "village." The name Canada began appearing on maps in the 1550s.'},
+  {cat:'history', q:'When did Canada become a country (Confederation)?', a:'July 1, 1867. The British North America Act was passed. Nova Scotia, New Brunswick, Ontario and Quebec were the founding provinces.'},
+  {cat:'history', q:'What is Canada Day and what did it used to be called?', a:'Canada Day is July 1. It was formerly called "Dominion Day."'},
+  {cat:'history', q:'Who were the Fathers of Confederation?', a:'Representatives from Nova Scotia, New Brunswick and the Province of Canada who, with British support, created the Dominion of Canada from 1864–1867.'},
+  {cat:'history', q:'When was the Canadian Pacific Railway completed and what happened?', a:'November 7, 1885. Donald Smith (Lord Strathcona) drove the last spike.'},
+  {cat:'history', q:'Why did BC join Canada in 1871?', a:'Ottawa promised to build a railway to the West Coast.'},
+  {cat:'history', q:'What was the Head Tax and when did Canada apologize for it?', a:'A race-based entry fee imposed on Chinese workers after the CPR. Canada apologized in 2006.'},
+  {cat:'history', q:'When is Remembrance Day and what does it commemorate?', a:'November 11 at 11 a.m. It honours over 1 million who served and 110,000 who died in wars.'},
+  {cat:'history', q:'Who wrote "In Flanders Fields" and when?', a:'Lieutenant-Colonel John McCrae wrote it in 1915.'},
+  {cat:'history', q:'What were the "Dirty Thirties"?', a:'The Great Depression after the stock market crash of 1929. Unemployment reached 27% in 1933.'},
+  {cat:'history', q:'When was the first representative assembly elected in Canada?', a:'Halifax, Nova Scotia, in 1758.'},
+  {cat:'history', q:'What was the Constitutional Act of 1791?', a:'It divided Quebec into Upper Canada (Ontario) and Lower Canada (Quebec) and granted first elected legislative assemblies.'},
+  {cat:'history', q:'What was the Quiet Revolution?', a:'Quebec\'s era of rapid change in the 1960s; many Quebecers sought separation. Led to the Official Languages Act (1969).'},
+  {cat:'history', q:'When was the Canadian Charter of Rights and Freedoms entrenched?', a:'In 1982, when the Constitution was amended.'},
+  {cat:'history', q:'What was the Royal Proclamation of 1763?', a:'Issued by King George III; it first guaranteed Aboriginal territorial rights and established the basis for negotiating treaties.'},
+  // SYMBOLS
+  {cat:'symbols', q:'When was the current Canadian flag first raised?', a:'1965. The red-white-red pattern comes from the flag of the Royal Military College (founded 1876).'},
+  {cat:'symbols', q:'What are Canada\'s national colours and since when?', a:'Red and white, since 1921.'},
+  {cat:'symbols', q:'What does Canada\'s coat of arms motto mean?', a:'"A mari usque ad mare" — Latin for "from sea to sea."'},
+  {cat:'symbols', q:'When was "O Canada" proclaimed as the national anthem?', a:'1980. It was first sung in Québec City in 1880.'},
+  {cat:'symbols', q:'What is the Royal Anthem of Canada?', a:'"God Save the Queen (or King)" — played to honour the Sovereign.'},
+  {cat:'symbols', q:'What is the Union Jack?', a:'Canada\'s official Royal Flag.'},
+  {cat:'symbols', q:'When was the Order of Canada established?', a:'1967, the centennial of Confederation, to recognize outstanding citizens.'},
+  {cat:'symbols', q:'What does the maple leaf represent in Canada?', a:'Canada\'s best-known symbol. Adopted by French Canadians in the 1700s; on uniforms since the 1850s and on fallen soldiers\' headstones.'},
+  // RIGHTS
+  {cat:'rights', q:'What is Habeas Corpus?', a:'The right to challenge unlawful detention by the state; comes from English common law.'},
+  {cat:'rights', q:'What are the four fundamental freedoms in Canada?', a:'1) Conscience and religion 2) Thought, belief, opinion and expression (including press) 3) Peaceful assembly 4) Association'},
+  {cat:'rights', q:'What are Mobility Rights?', a:'Canadians can live and work anywhere in Canada, enter and leave the country freely, and apply for a passport.'},
+  {cat:'rights', q:'What does "presumption of innocence" mean?', a:'In criminal matters, everyone is innocent until proven guilty.'},
+  {cat:'rights', q:'What is "due process"?', a:'The principle that the government must respect all the legal rights a person is entitled to under the law.'},
+  {cat:'rights', q:'Name three responsibilities of Canadian citizenship.', a:'Obeying the law · Taking responsibility for oneself and one\'s family · Serving on a jury when called · Voting in elections · Helping others in the community'},
+  {cat:'rights', q:'What is the Magna Carta and what year was it signed?', a:'Also known as the Great Charter of Freedoms. Signed in 1215 in England. Established an 800-year tradition of ordered liberty.'},
+  {cat:'rights', q:'What does Canada\'s Charter of Rights and Freedoms begin with?', a:'"Whereas Canada is founded upon principles that recognize the supremacy of God and the rule of law."'},
+  // GEOGRAPHY
+  {cat:'geography', q:'What is Canada\'s size and world ranking?', a:'Second largest country on Earth — 10 million square kilometres.'},
+  {cat:'geography', q:'How many provinces and territories does Canada have?', a:'10 provinces and 3 territories.'},
+  {cat:'geography', q:'What are Canada\'s three oceans?', a:'Pacific Ocean (west), Atlantic Ocean (east), Arctic Ocean (north).'},
+  {cat:'geography', q:'What are the three northern territories?', a:'Northwest Territories, Nunavut, and Yukon.'},
+  {cat:'geography', q:'What is Canada\'s highest mountain?', a:'Mount Logan, located in the Yukon. Named after Sir William Logan.'},
+  {cat:'geography', q:'What is Canada\'s largest city?', a:'Toronto, Ontario — also Canada\'s main financial centre.'},
+  {cat:'geography', q:'What connects PEI to mainland Canada?', a:'The Confederation Bridge — one of the longest continuous multispan bridges in the world.'},
+  {cat:'geography', q:'What are the three main industry types in Canada\'s economy?', a:'1) Service industries (75%+ of workers) 2) Manufacturing industries 3) Natural resource industries'},
+  {cat:'geography', q:'When did Canada enter NAFTA and who were the partners?', a:'Canada (free trade with USA 1988), then Mexico became a partner in 1994 in NAFTA.'},
+  {cat:'geography', q:'What are the Prairie Provinces?', a:'Manitoba, Saskatchewan, and Alberta.'},
+  {cat:'geography', q:'Which province has the RCMP training academy?', a:'Saskatchewan — in Regina, the capital.'},
+  {cat:'geography', q:'Where is Canada\'s largest naval base?', a:'Halifax, Nova Scotia.'},
+];
+
+const quizQuestions = [
+  {q:'What are the three key features of Canada\'s government?',opts:['Federal state, parliamentary democracy, constitutional monarchy','Republic, federal state, unitary government','Monarchy, senate, provincial rule','Democracy, oligarchy, theocracy'],ans:0,exp:'Canada is a federal state, a parliamentary democracy, and a constitutional monarchy.'},
+  {q:'When did Canada become a country (Confederation)?',opts:['July 1, 1867','June 24, 1864','July 4, 1776','November 7, 1885'],ans:0,exp:'The Dominion of Canada was officially born on July 1, 1867, when the British North America Act was passed.'},
+  {q:'What are the three parts of Canada\'s Parliament?',opts:['President, Senate, Congress','The Sovereign, the Senate, and the House of Commons','Prime Minister, Senate, Supreme Court','Governor General, Cabinet, Senate'],ans:1,exp:'Parliament has three parts: the Sovereign (Queen or King), the Senate, and the House of Commons.'},
+  {q:'Who must give royal assent for a bill to become law in Canada?',opts:['The Prime Minister','The Chief Justice','The Governor General on behalf of the Sovereign','The Senate Speaker'],ans:2,exp:'The Governor General grants royal assent on behalf of the Sovereign, which is the final step for a bill to become law.'},
+  {q:'What does "A mari usque ad mare" mean?',opts:['Peace, order and good government','From sea to sea','True north strong and free','God save our land'],ans:1,exp:'Canada\'s national motto means "from sea to sea" in Latin — inspired by Psalm 72.'},
+  {q:'When was the Canadian flag (red maple leaf) first raised?',opts:['1945','1952','1965','1980'],ans:2,exp:'The new Canadian flag was raised for the first time in 1965.'},
+  {q:'What is Remembrance Day and when is it observed?',opts:['Canada\'s birthday, July 1','Honouring veterans, November 11 at 11 a.m.','The start of winter, December 21','Confederation Day, June 24'],ans:1,exp:'Remembrance Day is observed on November 11 at the 11th hour to honour the sacrifice of Canadians who served and died in wars.'},
+  {q:'Who wrote "In Flanders Fields"?',opts:['Sir Wilfrid Laurier','Terry Fox','Lt.-Col. John McCrae','Sir John A. Macdonald'],ans:2,exp:'"In Flanders Fields" was composed by Canadian medical officer Lt.-Col. John McCrae in 1915.'},
+  {q:'What are the three founding peoples of Canada?',opts:['British, French, and American','English, Scottish, and Irish','Aboriginal, French, and British','Christian, Muslim, and Indigenous'],ans:2,exp:'To understand Canada, it is important to know about our three founding peoples — Aboriginal, French and British.'},
+  {q:'What must you be to vote in a federal election?',opts:['A Canadian resident, 16 or older','A Canadian citizen, at least 18 on voting day, and on the voters\' list','A Canadian citizen, at least 21, with a valid ID','A landed immigrant with 3 years of residence'],ans:1,exp:'To vote you must be a Canadian citizen, at least 18 years old on voting day, and on the voters\' list.'},
+  {q:'What does habeas corpus mean?',opts:['Freedom of religion','Presumption of innocence','The right to challenge unlawful detention by the state','The right to a fair trial by jury'],ans:2,exp:'Habeas corpus is the right to challenge unlawful detention by the state, coming from English common law.'},
+  {q:'What is the national anthem of Canada called and when was it proclaimed?',opts:['"God Save the Queen," 1952','"O Canada," 1980','"The Maple Leaf Forever," 1967','"True North Strong and Free," 1965'],ans:1,exp:'"O Canada" was proclaimed as the national anthem in 1980. It was first sung in Québec City in 1880.'},
+  {q:'When was the Canadian Charter of Rights and Freedoms entrenched?',opts:['1867','1965','1982','1995'],ans:2,exp:'The Constitution was amended in 1982 to entrench the Canadian Charter of Rights and Freedoms.'},
+  {q:'Which province is called the "birthplace of Confederation"?',opts:['Nova Scotia','New Brunswick','Prince Edward Island','Ontario'],ans:2,exp:'Prince Edward Island is the birthplace of Confederation, connected to mainland Canada by the Confederation Bridge.'},
+  {q:'How are Senators chosen in Canada?',opts:['Elected by Canadian voters','Appointed by the Governor General on the advice of the PM, until age 75','Elected by provincial legislatures','Appointed by the Supreme Court'],ans:1,exp:'Senators are appointed by the Governor General on the advice of the Prime Minister and serve until age 75.'},
+  {q:'What is the largest city in Canada?',opts:['Ottawa','Vancouver','Montreal','Toronto'],ans:3,exp:'Toronto is the largest city in Canada and the country\'s main financial centre.'},
+  {q:'What was the first representative assembly in Canada elected in?',opts:['Halifax, Nova Scotia, 1758','Quebec City, 1763','Toronto, 1791','Montreal, 1832'],ans:0,exp:'The first representative assembly was elected in Halifax, Nova Scotia, in 1758.'},
+  {q:'Which province has the RCMP training academy?',opts:['Manitoba','Alberta','Saskatchewan','Ontario'],ans:2,exp:'Regina, the capital of Saskatchewan, is home to the training academy of the Royal Canadian Mounted Police.'},
+  {q:'What does Canada\'s Oath of Citizenship pledge allegiance to?',opts:['The Canadian flag','The Constitution of Canada','The Sovereign (Queen or King) of Canada','The Prime Minister of Canada'],ans:2,exp:'The Oath of Citizenship pledges allegiance to "Her Majesty the Queen of Canada, Her Heirs and Successors" — the Sovereign.'},
+  {q:'What percentage of working Canadians have jobs in service industries?',opts:['More than 50%','More than 60%','More than 75%','About 40%'],ans:2,exp:'More than 75% of working Canadians now have jobs in service industries.'},
+];
+
+const timelineData = [
+  {year:'~1000 AD', event:'Vikings from Iceland reach Labrador and Newfoundland. Their settlement, l\'Anse aux Meadows, is a World Heritage site.'},
+  {year:'1215', event:'Magna Carta signed in England — establishes 800-year tradition of ordered liberty that Canada inherited.'},
+  {year:'1497', event:'John Cabot is the first to draw a map of Canada\'s East Coast, claiming the "New Founde Land" for England.'},
+  {year:'1534–1542', event:'Jacques Cartier makes three voyages, claims land for France. Hears the word "kanata" (village) — origin of the name Canada.'},
+  {year:'1550s', event:'The name "Canada" begins appearing on maps.'},
+  {year:'1608', event:'Samuel de Champlain founds Quebec City — the first permanent French settlement.'},
+  {year:'1758', event:'First representative assembly elected in Halifax, Nova Scotia.'},
+  {year:'1763', event:'Royal Proclamation of 1763 by King George III — first guarantees Aboriginal territorial rights.'},
+  {year:'1791', event:'Constitutional Act divides Quebec into Upper Canada (Ontario) and Lower Canada (Quebec); grants first elected assemblies.'},
+  {year:'1793', event:'Upper Canada, led by Lt. Gov. John Graves Simcoe, becomes first province in British Empire to move toward abolition of slavery.'},
+  {year:'1807', event:'British Parliament prohibits buying and selling of slaves.'},
+  {year:'1832', event:'Montreal Stock Exchange opens — Canada\'s oldest.'},
+  {year:'1833', event:'Britain abolishes slavery throughout the Empire.'},
+  {year:'1847–48', event:'Nova Scotia achieves first full responsible government in British North America.'},
+  {year:'1867', event:'Confederation — July 1. British North America Act passed. Dominion of Canada born. Nova Scotia, New Brunswick, Ontario, Quebec are founding provinces.'},
+  {year:'1869–70', event:'Manitoba becomes a province (the Métis leader Louis Riel leads Red River Resistance).'},
+  {year:'1871', event:'British Columbia joins Canada after Ottawa promises to build a railway.'},
+  {year:'1873', event:'Prince Edward Island joins Canada.'},
+  {year:'1885', event:'Canadian Pacific Railway completed — Donald Smith drives last spike on November 7. CPR\'s "ribbons of steel" unite the country.'},
+  {year:'1905', event:'Alberta and Saskatchewan become provinces.'},
+  {year:'1915', event:'"In Flanders Fields" written by Lt.-Col. John McCrae.'},
+  {year:'1921', event:'Red and white officially declared Canada\'s national colours by King George V.'},
+  {year:'1929', event:'Stock market crash — begins Great Depression ("Dirty Thirties"). Unemployment reaches 27% by 1933.'},
+  {year:'1934', event:'Bank of Canada created to manage the money supply.'},
+  {year:'1940', event:'Unemployment insurance introduced by the federal government.'},
+  {year:'1947', event:'Oil discovered in Alberta — beginning of Canada\'s modern energy industry.'},
+  {year:'1949', event:'Newfoundland and Labrador joins Canada — the last province to join.'},
+  {year:'1965', event:'New Canadian flag raised for the first time.'},
+  {year:'1967', event:'Canada\'s centennial of Confederation. Order of Canada established.'},
+  {year:'1969', event:'Official Languages Act — French and English equal in the federal government.'},
+  {year:'1980', event:'"O Canada" proclaimed as the national anthem. Quebec sovereignty referendum — defeated.'},
+  {year:'1982', event:'Constitution amended — Canadian Charter of Rights and Freedoms entrenched. Constitution patriated from Britain.'},
+  {year:'1988', event:'Canada enacts free trade agreement with the United States.'},
+  {year:'1994', event:'NAFTA (North American Free Trade Agreement) — Canada, USA and Mexico.'},
+  {year:'1995', event:'Second Quebec sovereignty referendum — defeated.'},
+  {year:'1999', event:'Nunavut established as a territory, with Iqaluit as capital.'},
+  {year:'2006', event:'Canada formally apologizes for the Chinese Head Tax.'},
+  {year:'2008', event:'Canada formally apologizes to former students of residential schools.'},
+];
+
+// ══════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════
+const STORAGE_KEY = 'canada_fc_status';
+let currentCards = [...flashcardData];
+let currentCardIndex = 0;
+let cardFlipped = false;
+let cardStatus = loadStatus();
+
+function loadStatus() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
+}
+function saveStatus() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cardStatus)); } catch {}
+}
+
+let quizState = { questions: [], current: 0, score: 0, answered: false };
+
+// ══════════════════════════════════════════
+//  NAV
+// ══════════════════════════════════════════
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('#main-nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx = ['study','flashcards','quiz','timeline'].indexOf(id);
+  document.querySelectorAll('#main-nav button')[idx].classList.add('active');
+  if (id === 'timeline') buildTimeline();
+  if (id === 'flashcards') updateCard();
+}
+
+// ══════════════════════════════════════════
+//  STUDY GUIDE
+// ══════════════════════════════════════════
+function showTopic(id) {
+  document.getElementById('topic-list').style.display = 'none';
+  document.querySelectorAll('.topic-detail').forEach(d => d.classList.remove('visible'));
+  document.getElementById('topic-' + id).classList.add('visible');
+  window.scrollTo(0, 0);
+}
+function showTopicList() {
+  document.getElementById('topic-list').style.display = '';
+  document.querySelectorAll('.topic-detail').forEach(d => d.classList.remove('visible'));
+}
+
+// ══════════════════════════════════════════
+//  FLASHCARDS
+// ══════════════════════════════════════════
+function cardKey(card) { return card.cat + '::' + card.q.substring(0, 30); }
+
+function getFilteredCards() {
+  const cat = document.getElementById('fc-category').value;
+  return cat === 'all' ? [...flashcardData] : flashcardData.filter(c => c.cat === cat);
+}
+function resetFlashcards() {
+  currentCards = getFilteredCards();
+  currentCardIndex = 0;
+  cardFlipped = false;
+  updateCard();
+}
+function shuffleCards() {
+  currentCards = getFilteredCards();
+  for (let i = currentCards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [currentCards[i], currentCards[j]] = [currentCards[j], currentCards[i]];
+  }
+  currentCardIndex = 0;
+  cardFlipped = false;
+  updateCard();
+}
+function resetProgress() {
+  if (!confirm('Clear all flashcard progress?')) return;
+  cardStatus = {};
+  saveStatus();
+  updateStats();
+}
+function updateCard() {
+  const card = currentCards[currentCardIndex];
+  if (!card) return;
+  const catLabel = card.cat.charAt(0).toUpperCase() + card.cat.slice(1);
+  document.getElementById('fc-cat-label').textContent = catLabel;
+  document.getElementById('fc-question').textContent = card.q;
+  document.getElementById('fc-answer').textContent = card.a;
+  document.getElementById('fc-num').textContent = (currentCardIndex + 1) + ' / ' + currentCards.length;
+  document.getElementById('flashcard').classList.remove('flipped');
+  cardFlipped = false;
+  updateStats();
+}
+function flipCard() {
+  const fc = document.getElementById('flashcard');
+  cardFlipped = !cardFlipped;
+  fc.classList.toggle('flipped', cardFlipped);
+}
+function nextCard() {
+  currentCardIndex = (currentCardIndex + 1) % currentCards.length;
+  updateCard();
+}
+function prevCard() {
+  currentCardIndex = (currentCardIndex - 1 + currentCards.length) % currentCards.length;
+  updateCard();
+}
+function rateCard(rating) {
+  const card = currentCards[currentCardIndex];
+  cardStatus[cardKey(card)] = rating;
+  saveStatus();
+  updateStats();
+  nextCard();
+}
+function updateStats() {
+  let know = 0, review = 0;
+  flashcardData.forEach(c => {
+    const v = cardStatus[cardKey(c)];
+    if (v === 'know') know++;
+    else if (v === 'review') review++;
+  });
+  const unseen = flashcardData.length - know - review;
+  document.getElementById('stat-know').textContent = know;
+  document.getElementById('stat-review').textContent = review;
+  document.getElementById('stat-unseen').textContent = unseen;
+  document.getElementById('fc-meta-text').textContent = know + ' known · ' + review + ' to review';
+}
+
+// ══════════════════════════════════════════
+//  QUIZ
+// ══════════════════════════════════════════
+function startQuiz() {
+  const shuffled = [...quizQuestions].sort(() => Math.random() - 0.5).slice(0, 15);
+  quizState = { questions: shuffled, current: 0, score: 0, answered: false };
+  renderQuestion();
+}
+function renderQuestion() {
+  const { questions, current } = quizState;
+  if (current >= questions.length) { showResult(); return; }
+  const q = questions[current];
+  const pct = (current / questions.length * 100).toFixed(0);
+  const labels = ['A','B','C','D'];
+  const opts = q.opts.map((opt, i) => `
+    <button class="quiz-opt" onclick="answerQuiz(${i})" id="opt-${i}">
+      <span class="opt-badge">${labels[i]}</span>
+      <span>${opt}</span>
+    </button>`).join('');
+  document.getElementById('quiz-body').innerHTML = `
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div class="quiz-card">
+      <div class="quiz-meta">Question ${current + 1} of ${questions.length}</div>
+      <div class="quiz-question">${q.q}</div>
+      <div class="quiz-options">${opts}</div>
+      <div class="quiz-explanation" id="quiz-exp">${q.exp}</div>
+      <button class="btn btn-dark quiz-next-btn" id="quiz-next-btn" onclick="nextQuestion()" style="display:none;margin-top:16px;">
+        ${current + 1 < questions.length ? 'Next Question →' : 'See Results →'}
+      </button>
+    </div>`;
+  quizState.answered = false;
+}
+function answerQuiz(idx) {
+  if (quizState.answered) return;
+  quizState.answered = true;
+  const q = quizState.questions[quizState.current];
+  document.querySelectorAll('.quiz-opt').forEach((opt, i) => {
+    opt.classList.add('answered');
+    if (i === q.ans) opt.classList.add('correct');
+    else if (i === idx && i !== q.ans) opt.classList.add('wrong');
+  });
+  if (idx === q.ans) quizState.score++;
+  document.getElementById('quiz-exp').style.display = 'block';
+  document.getElementById('quiz-next-btn').style.display = 'inline-flex';
+}
+function nextQuestion() {
+  quizState.current++;
+  renderQuestion();
+}
+function showResult() {
+  const { score, questions } = quizState;
+  const pct = Math.round(score / questions.length * 100);
+  const msg = pct >= 80 ? '🎉 Outstanding! You\'re ready for the test!' : pct >= 60 ? '📚 Good effort — keep reviewing!' : '💪 Keep studying — you\'ve got this!';
+  const wrong = questions.length - score;
+  document.getElementById('quiz-body').innerHTML = `
+    <div class="quiz-result">
+      <div class="score-ring">
+        <div class="score-pct">${pct}%</div>
+        <div class="score-label">Score</div>
+      </div>
+      <h2>Quiz Complete!</h2>
+      <p class="result-sub">${msg}</p>
+      <div class="result-breakdown">
+        <span class="result-pill pill-correct">✓ ${score} Correct</span>
+        <span class="result-pill pill-wrong">✗ ${wrong} Wrong</span>
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz()">Try Again</button>
+    </div>`;
+}
+
+// ══════════════════════════════════════════
+//  TIMELINE
+// ══════════════════════════════════════════
+function buildTimeline() {
+  const el = document.getElementById('timeline-list');
+  if (el.children.length > 0) return;
+  el.innerHTML = timelineData.map(t => `
+    <div class="tl-item">
+      <div class="tl-year">${t.year}</div>
+      <div class="tl-event">${t.event}</div>
+    </div>`).join('');
+}
+
+// ── init
+updateCard();
+</script>
+</body>
+</html>
